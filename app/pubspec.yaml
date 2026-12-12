@@ -1,0 +1,70 @@
+name: logos_reader
+description: Кросплатформений застосунок для читання й порівняння багатоверсійних текстів з підтримкою календарних читань.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  sqflite: ^2.3.3
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  shared_preferences: ^2.3.2
+  scrollable_positioned_list: ^0.3.8
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.3
+  flutter_native_splash: ^2.4.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/texts.db
+    - assets/verse_pool.json
+    - assets/feasts.json
+    - assets/readings_ugcc.json
+
+  fonts:
+    - family: LiberationSerif
+      fonts:
+        - asset: assets/fonts/LiberationSerif-Regular.ttf
+    - family: DejaVuSerif
+      fonts:
+        - asset: assets/fonts/DejaVuSerif.ttf
+    - family: Carlito
+      fonts:
+        - asset: assets/fonts/Carlito-Regular.ttf
+    - family: ComicRelief
+      fonts:
+        - asset: assets/fonts/ComicRelief-Regular.ttf
+
+# Іконка застосунку: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "#BF8C60"
+  adaptive_icon_foreground: "assets/icon/icon_fg.png"
+  adaptive_icon_foreground_inset: 16
+  min_sdk_android: 21
+
+# Заставка при запуску: dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#BF8C60"
+  image: assets/icon/splash.png
+  color_dark: "#BF8C60"
+  image_dark: assets/icon/splash.png
+  android_12:
+    color: "#BF8C60"
+    image: assets/icon/splash.png
