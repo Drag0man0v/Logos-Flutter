@@ -29,6 +29,26 @@ flutter run
 flutter test
 ```
 
+### Запуск на емуляторі Android
+
+1. В Android Studio: Device Manager -> Create Device -> Pixel 7 -> системний образ Android 14 (API 34) -> Finish.
+2. Запусти емулятор (кнопка Play) або командою:
+
+```
+flutter emulators
+flutter emulators --launch Pixel_7_API_34
+flutter devices
+flutter run -d emulator-5554
+```
+
+### Запуск на телефоні Android
+
+Налаштування -> Про телефон -> 7 разів торкнутися номера збірки (режим розробника) -> увімкнути налагодження USB -> підключити кабелем -> `flutter devices` -> `flutter run`. Готовий APK: `flutter build apk --release`, файл `app/build/app/outputs/flutter-apk/app-release.apk`.
+
+### iOS
+
+Без Mac: GitHub -> Actions -> iOS build -> Run workflow, скачати `Logos-ipa` і встановити через Sideloadly (безкоштовний Apple ID, 7 днів).
+
 ## Важливо про тексти перекладів
 
 Файл `app/assets/texts.db` містить повні тексти трьох перекладів Біблії. **Права на їх поширення не підтверджені**, тому переклади використано лише для демонстрації в межах курсової роботи. База додана в репозиторій тільки для тестової збірки застосунку. Її не слід поширювати чи використовувати поза навчальною роботою. Докладніше: `docs/TRANSLATIONS.md` і `docs/SOURCES.md`.
