@@ -2,7 +2,7 @@
     <!-- потрібно для завантаження перекладів і шрифтів у релізній збірці -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="logos_reader"
+        android:label="Logos"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
