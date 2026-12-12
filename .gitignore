@@ -1,0 +1,22 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+
+# Дані: згенерована база та сирі джерела не комітимо (див. docs/TRANSLATIONS.md)
+data/*
+!data/LICENSES.json
+!data/.gitkeep
+*.db
+*.sqlite
+
+# Android
+**/android/local.properties
+**/android/.gradle/
+*.jks
+*.keystore
