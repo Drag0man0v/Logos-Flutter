@@ -23,7 +23,8 @@ class FakeTextsRepository extends TextsRepository {
   Future<Map<int, String>> chapter(String tid, int bookId, int chapter) async {
     if (bookId == 19) {
       // «псалом N» у кожному перекладі має власну позначку з номером глави
-      return {1: '$tid-psalm-$chapter-v1', 2: '$tid-psalm-$chapter-v2'};
+      // 30 віршів, щоб перевіряти й зсув віршів усередині псалмів (див. psalms.dart)
+      return {for (var v = 1; v <= 30; v++) v: '$tid-psalm-$chapter-v$v'};
     }
     return {16: '$tid-john-$chapter-v16'};
   }

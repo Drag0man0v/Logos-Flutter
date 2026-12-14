@@ -40,8 +40,10 @@ class ReadingScreen extends ConsumerWidget {
             color: Theme.of(context).colorScheme.tertiaryContainer,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             child: Text(
-              'Інша нумерація: другий переклад показано з глави ${data.valueOrNull!.t2Chapter} '
-              '(Септуагінта ↔ масоретський текст). Вірші можуть не збігатися.',
+              'Інша нумерація: другий переклад показано з глави '
+              '${data.valueOrNull!.t2Label ?? data.valueOrNull!.t2Chapter} '
+              '(Септуагінта ↔ масоретський текст). '
+              '${data.valueOrNull!.t2Remapped ? 'Вірші зіставлено за таблицею відповідності.' : 'Вірші можуть не збігатися.'}',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),

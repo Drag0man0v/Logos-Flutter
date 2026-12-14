@@ -296,12 +296,17 @@ class ChapterKey {
 
 // готові дані глави для екрану: номери віршів і тексти першого та другого перекладу
 class ChapterData {
-  const ChapterData(this.numbers, this.text1, this.text2, {this.t2Chapter});
+  const ChapterData(this.numbers, this.text1, this.text2,
+      {this.t2Chapter, this.t2Label, this.t2Remapped = false});
   final List<int> numbers; // об'єднані номери віршів
   final Map<int, String> text1;
   final Map<int, String> text2;
   /// Якщо глава другого перекладу має інший номер (псалми LXX ↔ MT).
   final int? t2Chapter;
+  /// Номер глави (глав) другого перекладу для підпису, наприклад «114-115».
+  final String? t2Label;
+  /// Вірші другого перекладу зіставлено за таблицею відповідності (а не за номером).
+  final bool t2Remapped;
 }
 
 // яка нумерація псалмів у перекладу по його id
@@ -310,7 +315,7 @@ String versificationOf(List<Translation> all, String id) =>
     all.firstWhere((t) => t.id == id, orElse: () => all.first).versification;
 
 // дістає главу з бази. family це провайдер з параметром (ChapterKey).
-// якщо два переклади то для другого міняємо номер глави (псалми) і об'єднуємо номери віршів.
+// якщо два переклади то для другого міняємо номер глави (псалми) і об'єднуємо номери віршів. для псалмів зі зсувом віршів (MT 9-10, 114-116, 147) вірші зіставляємо через convertVerse.
 final chapterProvider =
     FutureProvider.family<ChapterData, ChapterKey>((ref, k) async {
   final db = await ref.watch(textsRepoProvider.future);
@@ -319,14 +324,38 @@ final chapterProvider =
   final usfm = books.firstWhere((b) => b.id == k.bookId).usfm;
   final a = await db.chapter(k.t1, k.bookId, k.chapter);
   int? ch2;
+  String? label;
+  var remapped = false;
   Map<int, String> b = {};
   if (k.t2 != null) {
-    ch2 = convertChapter(usfm, k.chapter, versificationOf(all, k.t1),
-        versificationOf(all, k.t2!));
-    b = await db.chapter(k.t2!, k.bookId, ch2);
+    final v1 = versificationOf(all, k.t1);
+    final v2 = versificationOf(all, k.t2!);
+    ch2 = convertChapter(usfm, k.chapter, v1, v2);
+    if (hasVerseShift(usfm, k.chapter, v1, v2)) {
+      // псалом із зсувом віршів: для кожного вірша першого перекладу шукаємо пару (глава, вірш) у другому.
+      // вірші другого перекладу кладемо під номер вірша першого, щоб вони стояли поруч.
+      final cache = <int, Map<int, String>>{};
+      final used = <int>{};
+      for (final n in a.keys) {
+        final (c2, v) = convertVerse(usfm, k.chapter, n, v1, v2);
+        used.add(c2);
+        final m = cache[c2] ??= await db.chapter(k.t2!, k.bookId, c2);
+        final text = m[v];
+        if (text != null) b[n] = text;
+      }
+      final list = used.toList()..sort();
+      if (list.isNotEmpty) ch2 = list.first;
+      label = list.length > 1 ? '${list.first}-${list.last}' : null;
+      remapped = true;
+    } else {
+      b = await db.chapter(k.t2!, k.bookId, ch2);
+    }
   }
   final nums = {...a.keys, ...b.keys}.toList()..sort();
-  return ChapterData(nums, a, b, t2Chapter: ch2 != k.chapter ? ch2 : null);
+  return ChapterData(nums, a, b,
+      t2Chapter: (ch2 != k.chapter || label != null) ? ch2 : null,
+      t2Label: label,
+      t2Remapped: remapped);
 });
 
 // ключ для уривка (картки на головній): переклад, книга і посилання

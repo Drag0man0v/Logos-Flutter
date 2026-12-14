@@ -53,6 +53,50 @@ void main() {
     }
   });
 
+  test('вірші псалмів зі зсувом: MT -> LXX', () {
+    // (MT глава, MT вірш) -> (LXX глава, LXX вірш)
+    expect(convertVerse('PSA', 9, 21, 'masoretic', 'lxx'), (9, 21));
+    expect(convertVerse('PSA', 10, 1, 'masoretic', 'lxx'), (9, 22));
+    expect(convertVerse('PSA', 10, 18, 'masoretic', 'lxx'), (9, 39));
+    expect(convertVerse('PSA', 114, 8, 'masoretic', 'lxx'), (113, 8));
+    expect(convertVerse('PSA', 115, 1, 'masoretic', 'lxx'), (113, 9));
+    expect(convertVerse('PSA', 115, 18, 'masoretic', 'lxx'), (113, 26));
+    expect(convertVerse('PSA', 116, 9, 'masoretic', 'lxx'), (114, 9));
+    expect(convertVerse('PSA', 116, 10, 'masoretic', 'lxx'), (115, 1));
+    expect(convertVerse('PSA', 116, 19, 'masoretic', 'lxx'), (115, 10));
+    expect(convertVerse('PSA', 147, 11, 'masoretic', 'lxx'), (146, 11));
+    expect(convertVerse('PSA', 147, 12, 'masoretic', 'lxx'), (147, 1));
+    expect(convertVerse('PSA', 147, 20, 'masoretic', 'lxx'), (147, 9));
+  });
+
+  test('вірші псалмів зі зсувом: LXX -> MT', () {
+    expect(convertVerse('PSA', 9, 22, 'lxx', 'masoretic'), (10, 1));
+    expect(convertVerse('PSA', 113, 9, 'lxx', 'masoretic'), (115, 1));
+    expect(convertVerse('PSA', 114, 1, 'lxx', 'masoretic'), (116, 1));
+    expect(convertVerse('PSA', 115, 1, 'lxx', 'masoretic'), (116, 10));
+    expect(convertVerse('PSA', 146, 5, 'lxx', 'masoretic'), (147, 5));
+    expect(convertVerse('PSA', 147, 1, 'lxx', 'masoretic'), (147, 12));
+  });
+
+  test('вірші: туди й назад дають те саме для кожного вірша з таблиці', () {
+    for (final (ch, last) in [(9, 21), (10, 18), (114, 8), (115, 18), (116, 19), (147, 20)]) {
+      for (var v = 1; v <= last; v++) {
+        final (c2, v2) = convertVerse('PSA', ch, v, 'masoretic', 'lxx');
+        expect(convertVerse('PSA', c2, v2, 'lxx', 'masoretic'), (ch, v), reason: 'MT $ch:$v');
+      }
+    }
+  });
+
+  test('вірші: звичайні псалми й інші книги не змінюються за номером вірша', () {
+    expect(convertVerse('PSA', 23, 1, 'masoretic', 'lxx'), (22, 1));
+    expect(convertVerse('PSA', 22, 6, 'lxx', 'masoretic'), (23, 6));
+    expect(convertVerse('JHN', 3, 16, 'masoretic', 'lxx'), (3, 16));
+    expect(convertVerse('PSA', 10, 1, 'masoretic', 'masoretic'), (10, 1));
+    expect(hasVerseShift('PSA', 23, 'masoretic', 'lxx'), isFalse);
+    expect(hasVerseShift('PSA', 10, 'masoretic', 'lxx'), isTrue);
+    expect(hasVerseShift('PSA', 113, 'lxx', 'masoretic'), isTrue);
+  });
+
   test('календар УГКЦ: читання на дату, інакше null; ланцюжок джерел', () async {
     const json = '{"2026-12-12": {"gospel": ["LUK.12.32-40"], "epistle": ["EPH.1.16-23"]},'
         ' "2026-12-10": {"gospel": ["LUK.20.9-18"], "epistle": ["TIT.1.5-16", "TIT.2.1"]}}';
