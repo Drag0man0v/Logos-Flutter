@@ -1,0 +1,26 @@
+name: iOS simulator build
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.8
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build ios --simulator --debug --no-codesign
+      - name: Zip app
+        run: |
+          cd build/ios/iphonesimulator
+          zip -r ../../../Runner-simulator.zip Runner.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Logos-simulator
+          path: app/Runner-simulator.zip
