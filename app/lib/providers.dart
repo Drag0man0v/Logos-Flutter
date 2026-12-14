@@ -497,7 +497,7 @@ final playlistsProvider =
 final translationCatalogProvider =
     Provider<TranslationCatalog>((ref) => BollsCatalog());
 
-// список перекладів для завантаження, без тих що вже вбудовані (огієнко, хоменко, турконяк)
+// список перекладів для завантаження, без тих що вже вбудовані (зараз це Куліш, UKRK)
 /// Список перекладів, які пропонує сервіс.
 final remoteTranslationsProvider =
     FutureProvider<List<RemoteTranslation>>((ref) async {
