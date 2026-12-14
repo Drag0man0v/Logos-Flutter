@@ -1,10 +1,12 @@
 """Збирає texts.db із data/translations/*.json (формат: docs/TRANSLATION_FORMAT.md).
-Запуск: python tools/build_texts.py [вихід=app/assets/texts.db]"""
+Запуск: python tools/build_texts.py [вихід=app/assets/texts.db] [маска=data/translations/*.json]
+Приклад демобази лише з вільним текстом (Куліш):
+  python tools/build_texts.py app/assets/texts.db data/translations/ukr-kulish.json"""
 import json, sqlite3, sys, glob, os
 sys.path.insert(0, os.path.dirname(__file__))
 from books import BOOKS, ID, SORT
 
-SHORT = {'ukr-ohienko': 'Огієнко', 'ukr-khomenko': 'Хоменко', 'ukr-turkoniak': 'Турконяк', 'web': 'WEB'}
+SHORT = {'ukr-ohienko': 'Огієнко', 'ukr-khomenko': 'Хоменко', 'ukr-turkoniak': 'Турконяк', 'ukr-kulish': 'Куліш', 'web': 'WEB'}
 out = sys.argv[1] if len(sys.argv) > 1 else "app/assets/texts.db"
 os.makedirs(os.path.dirname(out), exist_ok=True)
 if os.path.exists(out): os.remove(out)
@@ -21,7 +23,8 @@ CREATE TABLE verses(translation_id TEXT NOT NULL REFERENCES translations(id),
 """)
 db.executemany("INSERT INTO books VALUES(?,?,?,?,?,?)",
                [(i + 1, *b, SORT[b[0]]) for i, b in enumerate(BOOKS)])
-files = sorted(glob.glob("data/translations/*.json"))
+pattern = sys.argv[2] if len(sys.argv) > 2 else "data/translations/*.json"
+files = sorted(glob.glob(pattern))
 files = [f for f in files if not f.endswith(".report.json")]
 for f in files:
     t = json.load(open(f, encoding="utf-8"))

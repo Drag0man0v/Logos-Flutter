@@ -1,6 +1,6 @@
 # Logos Reader (app)
 
-Flutter-застосунок: 3 екрани (Головна, Читання, Збережене), 1 або 2 переклади поруч, колекції цитат, налаштування вигляду, завантаження додаткових перекладів.
+Flutter-застосунок: 3 екрани (Головна, Читання, Збережене), 1 або 2 переклади поруч (другий можна завантажити), колекції цитат, налаштування вигляду, завантаження додаткових перекладів.
 
 ## Запуск
 ```
@@ -25,13 +25,15 @@ Android: `minSdkVersion` у `android/app/build.gradle` має бути не ни
 - iOS без Mac: GitHub Actions "iOS build" (файл `.github/workflows/ios.yml` у корені репозиторію), результат `Logos.ipa` ставиться через Sideloadly.
 
 ## Дані
-`assets/texts.db` збирається з `../data/translations/*.json`:
+`assets/texts.db` - демонстраційна база з одним перекладом (Куліш, 1903, суспільне надбання). Її зібрано з `../data/translations/ukr-kulish.json`:
 ```
-python tools/build_texts.py
+python tools/fetch_bolls.py UKRK data/raw/UKRK.json
+python tools/convert_flat.py data/raw/UKRK.json data/translations/ukr-kulish.json ukr-kulish "Біблія в перекладі Куліша, Пулюя, Нечуя-Левицького (1903)" masoretic "bolls.life UKRK" public-domain
+python tools/build_texts.py app/assets/texts.db data/translations/ukr-kulish.json
 ```
 Після перезбирання збільш `kTextsDbRevision` у `lib/data/texts_db.dart`, інакше застосунок лишить стару копію бази.
 
-Права на тексти перекладів не підтверджені, тому `texts.db` призначена лише для демонстрації в межах курсової роботи (див. `../docs/TRANSLATIONS.md`).
+Повної бази з перекладами Огієнка, Хоменка й Турконяка в репозиторії немає: права на них не підтверджені (див. `../docs/TRANSLATIONS.md`). Інші переклади можна завантажити в застосунку.
 
 ## Відомі обмеження MVP
 - Євангеліє й Апостол дня беруться з календаря УГКЦ на 2026 рік (`assets/readings_ugcc.json`); поза 2026 роком і в дні, коли читань Літургії немає, показується тимчасове послідовне читання.

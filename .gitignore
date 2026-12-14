@@ -13,6 +13,7 @@ data/*
 !data/LICENSES.json
 !data/.gitkeep
 *.db
+!app/assets/texts.db
 *.sqlite
 
 # Android
